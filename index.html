@@ -2,6 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<!-- 外部との通信をブラウザ側で禁止する。読み込めるのはこのサイト自身のスクリプトとスタイルだけ -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SEF Viewer</title>
 <link rel="stylesheet" href="css/style.css">
