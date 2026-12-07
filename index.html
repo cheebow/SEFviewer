@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEF Viewer</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>SEF Viewer</h1>
+  <label class="button primary">
+    ファイルを開く
+    <input type="file" id="file" accept=".sef" class="visually-hidden">
+  </label>
+  <span id="file-name"></span>
+  <span class="spacer"></span>
+  <label>範囲
+    <select id="scope" disabled>
+      <option value="all">全体</option>
+      <option value="subtree">選択中のノード以下</option>
+    </select>
+  </label>
+  <label><input type="checkbox" id="skip-empty" disabled> 本文のないノードを省く</label>
+  <button type="button" id="save-md" disabled>Markdown で保存</button>
+  <button type="button" id="save-html" disabled>HTML で保存</button>
+  <button type="button" id="copy-md" disabled>Markdown をコピー</button>
+  <span id="status" role="status"></span>
+</header>
+
+<div id="error" role="alert" hidden></div>
+
+<main>
+  <div id="empty">
+    <p class="lead">StoryEditor の <code>.sef</code> ファイルをここにドロップ</p>
+    <p>または左上の「ファイルを開く」から選択してください。<br>
+    ファイルはこのブラウザの中だけで処理され、どこにも送信されません。</p>
+    <p class="note">対応形式: StoryEditor v3.3</p>
+  </div>
+  <div id="workspace" hidden>
+    <nav id="tree" aria-label="アウトライン"></nav>
+    <article id="preview"></article>
+  </div>
+</main>
+
+<div id="drop" hidden>ここにドロップして開く</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
